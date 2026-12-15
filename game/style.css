@@ -1,0 +1,50 @@
+/* style.css — the page around the Twin Lanterns canvas.
+   The game itself paints a fixed 1280 x 720 stage; this sheet only
+   centres it, scales it to the window and keeps the backdrop calm. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #12142a;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 0;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  background:
+    radial-gradient(900px 480px at 50% -10%, #2c2a55 0%, #12142a 62%);
+}
+
+#stage {
+  width: min(1280px, 100vw, 177.78vh);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  background: #171b36;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
